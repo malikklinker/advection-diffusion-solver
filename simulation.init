@@ -1,0 +1,10 @@
+# 1D Diffusion - Q(a) steady state test (N = 32, copper)
+mode diffusion
+ic diffusion_step
+bc dirichlet
+
+N 32
+kappa 1.156
+cfl 1.0
+tmax 0.0
+tol 1e-6

@@ -1,0 +1,8 @@
+*.o
+*.ex
+*.dat
+data/
+figures/
+__pycache__/
+.venv/
+*.png
