@@ -1,6 +1,7 @@
 #include "finiteDifference.h"
 #include "utility.h"
 
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -31,11 +32,15 @@ static void step_advection(const SimConfig* cfg, fp* u_in, fp* u_out, fp dt) {
     const fp nu = cfg->a * dt / cfg->dx;
 
     switch (cfg->scheme) {
-    case SCHEME_UPWIND:
+    case SCHEME_UPWIND: {
+        const int upstream = nu < 0.0 ? 1 : -1;
+        const fp weight = fabs(nu);
         for (int i = 1; i <= cfg->N; ++i) {
-            u_out[i] = u_in[i] - nu * (u_in[i] - u_in[i - 1]);
+            u_out[i] = u_in[i] - weight * (u_in[i + upstream] - u_in[i]);
+
         }
         break;
+    }
     case SCHEME_CENTERED:
         for (int i = 1; i <= cfg->N; ++i) {
             u_out[i] = u_in[i] - 0.5 * nu * (u_in[i + 1] - u_in[i - 1]);

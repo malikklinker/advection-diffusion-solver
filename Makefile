@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Wpedantic -o3
+CFLAGS = -Wall -Wextra -Wpedantic -O3
 TARGET = advect_diff.ex
 OBJ = advect_diff.o computeError.o finiteDifference.o output.o problemSetup.o read_initFile.o
 LDFLAGS = -lm
