@@ -36,7 +36,7 @@ static void step_advection(const SimConfig* cfg, fp* u_in, fp* u_out, fp dt) {
         const int upstream = nu < 0.0 ? 1 : -1;
         const fp weight = fabs(nu);
         for (int i = 1; i <= cfg->N; ++i) {
-            u_out[i] = u_in[i] - weight * (u_in[i + upstream] - u_in[i]);
+            u_out[i] = u_in[i] + weight * (u_in[i + upstream] - u_in[i]);
 
         }
         break;
